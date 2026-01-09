@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Classification Ulam Spiral</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #ffffff;
+            color: #333;
+        }
+        .container {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        .theory-box {
+            background: #e8eaf6;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+        .theory-box h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .encoding-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        .encoding-item {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+        }
+        .controls {
+            display: flex;
+            gap: 20px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #e8eaf6;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        label {
+            font-weight: 600;
+            color: #333;
+        }
+        input[type="number"] {
+            padding: 8px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            width: 100px;
+            font-size: 14px;
+            background: #ffffff;
+            color: #333;
+        }
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        .filter-section {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .filter-section h4 {
+            margin: 0 0 10px 0;
+            color: #856404;
+            font-size: 1em;
+        }
+        .filter-controls {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .canvas-container {
+            display: flex;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+            background: #e8eaf6;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .legend h3 {
+            grid-column: 1 / -1;
+            margin: 0 0 15px 0;
+            color: #667eea;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px;
+            background: #ffffff;
+            border-radius: 6px;
+        }
+        .legend-symbol {
+            width: 30px;
+            height: 30px;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #667eea;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌀 Ulam Spiral: Prime Classification</h1>
+        <div class="subtitle">Revealing structural patterns through multi-dimensional encoding</div>
+        
+        <div class="theory-box">
+            <h3>Encoding Scheme</h3>
+            <div class="encoding-grid">
+                <div class="encoding-item">
+                    <strong>Shape:</strong> Circle = Regular, Square = Irregular<br>
+                    <span style="color: #666; font-size: 0.9em;">(Only when "Show Regular" is ON)</span>
+                </div>
+                <div class="encoding-item">
+                    <strong>Fill Color:</strong> Blue = Full Reptend, Yellow = Non-Reptend<br>
+                    <span style="color: #666; font-size: 0.9em;">(Only when "Show Reptends" is ON)</span>
+                </div>
+                <div class="encoding-item">
+                    <strong>Outline Color:</strong> Red = 4n+1 (Pythagorean/Reducible), Green = 4n+3 (Gaussian/Inert)<br>
+                    <span style="color: #666; font-size: 0.9em;">(Only when "Show Reducible" is ON)</span>
+                </div>
+            </div>
+            <p style="margin-top: 15px; color: #666; font-size: 0.95em;">
+                <strong>Usage:</strong> Toggle filters to remove encoding dimensions. All primes always shown.
+                When a filter is OFF, that visual distinction disappears (e.g., all circles when Regular OFF, no outlines when Reducible OFF).
+            </p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="startNum">Start Number:</label>
+                <input type="number" id="startNum" value="1" min="1" max="10000">
+            </div>
+            <div class="control-group">
+                <label for="endNum">End Number:</label>
+                <input type="number" id="endNum" value="1024" min="10" max="10000">
+            </div>
+            <div class="control-group">
+                <label for="cellSize">Cell Size:</label>
+                <input type="number" id="cellSize" value="20" min="10" max="40">
+                <span style="color: #666; font-size: 0.9em;">pixels</span>
+            </div>
+            <div class="control-group">
+                <label for="showLabels">Show Labels (≤60):</label>
+                <input type="checkbox" id="showLabels" checked>
+            </div>
+            <button onclick="drawSpiral()">Generate Spiral</button>
+        </div>
+
+        <div class="filter-section">
+            <h4>⚙️ Display Filters (Toggle Visibility)</h4>
+            <div class="filter-controls">
+                <div class="control-group">
+                    <input type="checkbox" id="filterReptend" checked>
+                    <label for="filterReptend">Show Reptends</label>
+                </div>
+                <div class="control-group">
+                    <input type="checkbox" id="filterRegular" checked>
+                    <label for="filterRegular">Show Regular</label>
+                </div>
+                <div class="control-group">
+                    <input type="checkbox" id="filterReducible" checked>
+                    <label for="filterReducible">Show Reducible (4n+1)</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="spiralCanvas"></canvas>
+        </div>
+
+        <div class="legend">
+            <h3>Legend</h3>
+            <div class="legend-item">
+                <canvas class="legend-symbol" id="leg1"></canvas>
+                <span>Blue Circle + Red Outline = Regular, Reptend, 4n+1 (Pythagorean)</span>
+            </div>
+            <div class="legend-item">
+                <canvas class="legend-symbol" id="leg2"></canvas>
+                <span>Blue Circle + Green Outline = Regular, Reptend, 4n+3 (Gaussian)</span>
+            </div>
+            <div class="legend-item">
+                <canvas class="legend-symbol" id="leg3"></canvas>
+                <span>Yellow Circle + Red Outline = Regular, Non-Reptend, 4n+1</span>
+            </div>
+            <div class="legend-item">
+                <canvas class="legend-symbol" id="leg4"></canvas>
+                <span>Yellow Circle + Green Outline = Regular, Non-Reptend, 4n+3</span>
+            </div>
+            <div class="legend-item">
+                <canvas class="legend-symbol" id="leg5"></canvas>
+                <span>Blue Square + Red Outline = Irregular, Reptend, 4n+1</span>
+            </div>
+            <div class="legend-item">
+                <canvas class="legend-symbol" id="leg6"></canvas>
+                <span>Blue Square + Green Outline = Irregular, Reptend, 4n+3</span>
+            </div>
+            <div class="legend-item">
+                <canvas class="legend-symbol" id="leg7"></canvas>
+                <span>Yellow Square + Red Outline = Irregular, Non-Reptend, 4n+1</span>
+            </div>
+            <div class="legend-item">
+                <canvas class="legend-symbol" id="leg8"></canvas>
+                <span>Yellow Square + Green Outline = Irregular, Non-Reptend, 4n+3</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>
+                Related app: <a href="https://primes-regular-reptend-rediucible.vercel.app/" target="_blank">Prime Classification Explorer</a>
+            </p>
+            <p>
+                &copy; LeeMcCullochJames
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function isPrime(n) {
+            if (n < 2) return false;
+            if (n === 2) return true;
+            if (n % 2 === 0) return false;
+            for (let i = 3; i * i <= n; i += 2) {
+                if (n % i === 0) return false;
+            }
+            return true;
+        }
+
+        function getCycleLength(p) {
+            if (p === 2 || p === 5) return 0;
+            let remainder = 1;
+            const seen = new Map();
+            let position = 0;
+            while (remainder !== 0 && !seen.has(remainder)) {
+                seen.set(remainder, position);
+                remainder = (remainder * 10) % p;
+                position++;
+            }
+            return remainder === 0 ? 0 : position - seen.get(remainder);
+        }
+
+        function isReptend(p) {
+            if (p === 2 || p === 5) return false;
+            return getCycleLength(p) === p - 1;
+        }
+
+        const knownIrregularPrimes = [37, 59, 67, 101, 103, 131, 149, 157, 233, 257, 263, 271, 283, 293, 307, 311, 347, 353, 379, 389, 401, 409, 421, 433, 461, 463, 467, 491, 523, 541, 547, 557, 577, 587, 593, 607, 613];
+        
+        function isIrregular(p) {
+            return knownIrregularPrimes.includes(p);
+        }
+
+        function getUlamSpiralCoordinates(n, gridSize) {
+            // Ulam spiral: start at center, spiral outward
+            const center = Math.floor(gridSize / 2);
+            let x = center;
+            let y = center;
+            
+            if (n === 1) return {x, y};
+            
+            let num = 1;
+            let steps = 1;
+            
+            while (num < n) {
+                // Move right
+                for (let i = 0; i < steps && num < n; i++) {
+                    x++;
+                    num++;
+                    if (num === n) return {x, y};
+                }
+                
+                // Move up
+                for (let i = 0; i < steps && num < n; i++) {
+                    y--;
+                    num++;
+                    if (num === n) return {x, y};
+                }
+                
+                steps++;
+                
+                // Move left
+                for (let i = 0; i < steps && num < n; i++) {
+                    x--;
+                    num++;
+                    if (num === n) return {x, y};
+                }
+                
+                // Move down
+                for (let i = 0; i < steps && num < n; i++) {
+                    y++;
+                    num++;
+                    if (num === n) return {x, y};
+                }
+                
+                steps++;
+            }
+            
+            return {x, y};
+        }
+
+        function drawCell(ctx, x, y, cellSize, num) {
+            const centerX = x * cellSize + cellSize / 2;
+            const centerY = y * cellSize + cellSize / 2;
+            const size = cellSize * 0.7;
+            
+            if (!isPrime(num)) {
+                // Composite - very subtle grey background
+                ctx.fillStyle = 'rgba(200, 200, 200, 0.1)';
+                ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+                return;
+            }
+            
+            // Prime classification
+            const isRept = isReptend(num);
+            const isIrreg = isIrregular(num);
+            const mod4 = num % 4;
+            const isPythagorean = (num === 2 || mod4 === 1);
+            
+            // Check which filters are active
+            const showReptend = document.getElementById('filterReptend').checked;
+            const showRegular = document.getElementById('filterRegular').checked;
+            const showReducible = document.getElementById('filterReducible').checked;
+            
+            // TIER 1: SHAPE - Regularity (only if filter is ON)
+            let useSquare = false;
+            if (showRegular) {
+                useSquare = isIrreg; // Square for irregular, circle for regular
+            }
+            // If filter OFF: all circles (no distinction)
+            
+            // TIER 2: FILL COLOR - Reptend (only if filter is ON)
+            let fillColor;
+            if (showReptend) {
+                fillColor = isRept ? '#4facfe' : '#ffeb3b'; // Blue for reptend, Yellow for non-reptend
+            } else {
+                fillColor = '#4facfe'; // Default blue when filter OFF
+            }
+            
+            // TIER 3: OUTLINE COLOR - Reducible (only if filter is ON)
+            let outlineColor = null;
+            if (showReducible) {
+                outlineColor = isPythagorean ? '#ff4444' : '#44ff88'; // Red for 4n+1, Green for 4n+3
+            }
+            // If filter OFF: no outline
+            
+            // Draw the prime
+            ctx.fillStyle = fillColor;
+            const radius = size / 2;
+            
+            if (useSquare) {
+                // Square
+                ctx.fillRect(centerX - radius, centerY - radius, size, size);
+                if (outlineColor) {
+                    ctx.strokeStyle = outlineColor;
+                    ctx.lineWidth = 2.5;
+                    ctx.strokeRect(centerX - radius, centerY - radius, size, size);
+                }
+            } else {
+                // Circle
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                ctx.fill();
+                if (outlineColor) {
+                    ctx.strokeStyle = outlineColor;
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+                }
+            }
+            
+            // Label for small numbers
+            const showLabels = document.getElementById('showLabels').checked;
+            if (showLabels && num <= 60) {
+                ctx.fillStyle = '#000000';
+                ctx.font = `bold ${Math.min(10, cellSize / 3)}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(num, centerX, centerY);
+            }
+        }
+
+        function drawSpiral() {
+            const canvas = document.getElementById('spiralCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            const startNum = parseInt(document.getElementById('startNum').value);
+            const endNum = parseInt(document.getElementById('endNum').value);
+            const cellSize = parseInt(document.getElementById('cellSize').value);
+            
+            const totalNumbers = endNum - startNum + 1;
+            const gridSize = Math.ceil(Math.sqrt(totalNumbers));
+            
+            canvas.width = gridSize * cellSize;
+            canvas.height = gridSize * cellSize;
+            
+            // Clear canvas with white background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw grid
+            for (let i = 0; i < totalNumbers; i++) {
+                const num = startNum + i;
+                const coords = getUlamSpiralCoordinates(i + 1, gridSize);
+                drawCell(ctx, coords.x, coords.y, cellSize, num);
+            }
+        }
+
+        function drawLegendSymbol(canvasId, isIrregular, isReptend, isPythagorean) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            canvas.width = 30;
+            canvas.height = 30;
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 30, 30);
+            
+            const centerX = 15;
+            const centerY = 15;
+            const size = 20;
+            const radius = size / 2;
+            
+            const fillColor = isReptend ? '#4facfe' : '#ffeb3b'; // Blue for reptend, Yellow for non-reptend
+            const outlineColor = isPythagorean ? '#ff4444' : '#44ff88'; // Red for 4n+1, Green for 4n+3
+            
+            ctx.fillStyle = fillColor;
+            ctx.strokeStyle = outlineColor;
+            ctx.lineWidth = 2.5;
+            
+            if (isIrregular) {
+                ctx.fillRect(centerX - radius, centerY - radius, size, size);
+                ctx.strokeRect(centerX - radius, centerY - radius, size, size);
+            } else {
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                ctx.fill();
+                ctx.stroke();
+            }
+        }
+
+        function initLegend() {
+            // Regular, Reptend, 4n+1
+            drawLegendSymbol('leg1', false, true, true);
+            // Regular, Reptend, 4n+3
+            drawLegendSymbol('leg2', false, true, false);
+            // Regular, Non-Reptend, 4n+1
+            drawLegendSymbol('leg3', false, false, true);
+            // Regular, Non-Reptend, 4n+3
+            drawLegendSymbol('leg4', false, false, false);
+            // Irregular, Reptend, 4n+1
+            drawLegendSymbol('leg5', true, true, true);
+            // Irregular, Reptend, 4n+3
+            drawLegendSymbol('leg6', true, true, false);
+            // Irregular, Non-Reptend, 4n+1
+            drawLegendSymbol('leg7', true, false, true);
+            // Irregular, Non-Reptend, 4n+3
+            drawLegendSymbol('leg8', true, false, false);
+        }
+
+        // Initialize
+        drawSpiral();
+        initLegend();
+        
+        // Add event listeners for filters to redraw
+        document.getElementById('filterReptend').addEventListener('change', drawSpiral);
+        document.getElementById('filterRegular').addEventListener('change', drawSpiral);
+        document.getElementById('filterReducible').addEventListener('change', drawSpiral);
+    </script>
+</body>
+</html>
+
